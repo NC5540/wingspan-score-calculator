@@ -1,134 +1,378 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#c1dbe3">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Wingspan Score">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#8fb2d5" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Wingspan Score" />
+    <script>
+      (function () {
+        const ua = navigator.userAgent || navigator.vendor || window.opera;
+        const debugMode =
+          new URLSearchParams(window.location.search).get("debug") === "1";
+        const isIOS =
+          /iPad|iPhone|iPod/.test(ua) ||
+          (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+        document.documentElement.dataset.deviceType = isIOS ? "ios" : "desktop";
+        document.documentElement.classList.add(
+          isIOS ? "device-ios" : "device-desktop",
+        );
+        if (debugMode) {
+          document.documentElement.classList.add("debug-mode");
+        }
+      })();
+    </script>
     <title>Wingspan Score Calculator</title>
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link rel="apple-touch-icon" href="favicon.ico">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" type="image/x-icon" href="assets/favicon.ico" />
+    <link rel="apple-touch-icon" href="assets/favicon.ico" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css?v=20260319g" />
+  </head>
 
-</head>
+  <body>
+    <div class="app-bg" aria-hidden="true"></div>
+    <div id="debug-badge" class="debug-badge" hidden></div>
+    <div class="app-content">
+      <h1>Wingspan Score Calculator</h1>
 
-<body>
-    <h1>Wingspan Score Calculator</h1>
-
-    <table>
+      <table>
         <thead>
-            <tr>
-                <th style="border-top: none; border-left: none; background: none"></th>
-                <th>Category</th>
-                <th class="player-one-header">Player 1</th>
-                <th>Player 2</th>
-                <th>Player 3</th>
-                <th>Player 4</th>
-                <th>Player 5</th>
-            </tr>
+          <tr>
+            <th
+              style="border-top: none; border-left: none; background: none"
+            ></th>
+            <th>Category</th>
+            <th class="player-one-header">Player 1</th>
+            <th>Player 2</th>
+            <th>Player 3</th>
+            <th>Player 4</th>
+            <th>Player 5</th>
+          </tr>
         </thead>
 
         <tbody>
-            <tr>
-                <td class="left-vertical" rowspan="3">Amount on Cards</td>
-                <td class="category-cell">Birds</td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-            </tr>
+          <tr>
+            <td class="left-vertical" rowspan="3">Amount on Cards</td>
+            <td class="category-cell">Birds</td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+          </tr>
 
-            <tr>
-                <td class="category-cell">Bonus Cards</td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-            </tr>
+          <tr>
+            <td class="category-cell">Bonus Cards</td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+          </tr>
 
-            <tr>
-                <td class="category-cell">End-of-round goals</td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-            </tr>
+          <tr>
+            <td class="category-cell">End-of-round goals</td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+          </tr>
 
-            <tr>
-                <td class="left-vertical" rowspan="3">1 Point Each</td>
-                <td class="category-cell">Eggs</td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-            </tr>
+          <tr>
+            <td class="left-vertical" rowspan="3">1 Point Each</td>
+            <td class="category-cell">Eggs</td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+          </tr>
 
-            <tr>
-                <td class="category-cell">Food on Cards</td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-            </tr>
+          <tr>
+            <td class="category-cell">Food on Cards</td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+          </tr>
 
-            <tr>
-                <td class="category-cell">Tucked Cards</td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-                <td><input type="number" pattern="[0-9]*" placeholder="0" oninput="updateTotals()"></td>
-            </tr>
+          <tr>
+            <td class="category-cell">Tucked Cards</td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+            <td>
+              <input
+                type="number"
+                pattern="[0-9]*"
+                placeholder="0"
+                oninput="updateTotals()"
+              />
+            </td>
+          </tr>
 
-            <tr class="total">
-                <td style="border-bottom: none; border-left: none; background: none"></td>
-                <td class="category-cell">Total</td>
-                <td id="t0">0</td>
-                <td id="t1">0</td>
-                <td id="t2">0</td>
-                <td id="t3">0</td>
-                <td id="t4">0</td>
-            </tr>
-
+          <tr class="total">
+            <td
+              style="border-bottom: none; border-left: none; background: none"
+            ></td>
+            <td class="category-cell">Total</td>
+            <td id="t0">0</td>
+            <td id="t1">0</td>
+            <td id="t2">0</td>
+            <td id="t3">0</td>
+            <td id="t4">0</td>
+          </tr>
         </tbody>
-    </table>
+      </table>
 
-<h2>made with ❤️ by Caleb T.</h2>
-Fonts by Nils Cordes.
+      <h2>made with ❤️ by Caleb T.</h2>
+      Fonts by Nils Cordes.
 
-    <script>
+      <script>
         function updateTotals() {
-            const rows = document.querySelectorAll("tbody tr");
-            const playerTotals = [0, 0, 0, 0, 0];
+          const rows = document.querySelectorAll("tbody tr");
+          const playerTotals = [0, 0, 0, 0, 0];
 
-            rows.forEach((row, rIndex) => {
-                if (rIndex === rows.length - 1) return;
+          rows.forEach((row, rIndex) => {
+            if (rIndex === rows.length - 1) return;
 
-                const inputs = row.querySelectorAll("input");
+            const inputs = row.querySelectorAll("input");
 
-                inputs.forEach((input, i) => {
-                    const value = parseInt(input.value) || 0;
-                    playerTotals[i] += value;
-                });
+            inputs.forEach((input, i) => {
+              const value = parseInt(input.value) || 0;
+              playerTotals[i] += value;
             });
+          });
 
-            playerTotals.forEach((total, i) => {
-                document.getElementById("t" + i).innerText = total;
-            });
+          playerTotals.forEach((total, i) => {
+            document.getElementById("t" + i).innerText = total;
+          });
         }
 
         updateTotals();
-    </script>
-</body>
 
+        const root = document.documentElement;
+        const badge = document.getElementById("debug-badge");
+        if (root.classList.contains("debug-mode") && badge) {
+          badge.hidden = false;
+          badge.innerText = `mode: ${root.dataset.deviceType}`;
+        }
+      </script>
+    </div>
+  </body>
 </html>

@@ -4,8 +4,8 @@
   "start_url": "./wingspan_score_calculator.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#c1dbe3",
-  "theme_color": "#c1dbe3",
+  "background_color": "#8fb2d5",
+  "theme_color": "#8fb2d5",
   "icons": [
     {
       "src": "./favicon.ico",

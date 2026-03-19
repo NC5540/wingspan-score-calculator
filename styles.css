@@ -1,3 +1,4 @@
+/* ---------------- FONTS ---------------- */
 @font-face {
   font-family: "Wingspan";
   src: url("./CardenioModern-Regular.otf") format("opentype");
@@ -10,40 +11,109 @@
   font-weight: bold;
 }
 
+:root {
+  --bg-image: url("assets/background-desktop-v3.png");
+  --bg-position: center 70%;
+  --bg-fallback-color: #8fb2d5;
+}
+
+html.device-ios {
+  --bg-image: url("assets/background-mobile-v3.png");
+  --bg-position: center bottom;
+}
+
+html.device-desktop {
+  --bg-image: url("assets/background-desktop-v3.png");
+  --bg-position: center 70%;
+}
+
+/* ---------------- HTML & BODY RESET ---------------- */
 html,
 body {
   margin: 0;
   padding: 0;
+  height: 100%;
   min-height: 100%;
+  overscroll-behavior: none;
+  background-color: var(--bg-fallback-color);
 }
 
 html {
-  background-image: url("background v3.png");
+  height: -webkit-fill-available;
+  background-image: var(--bg-image);
   background-size: cover;
-  background-position: center;
+  background-position: var(--bg-position);
   background-repeat: no-repeat;
 }
 
 body {
   font-family: "Wingspan";
-  background-image: url("background v3.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  min-height: 100vh;
-  min-height: 100dvh;
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
+  height: -webkit-fill-available;
   overflow: hidden;
   text-align: center;
   font-size: 12px;
   box-sizing: border-box;
+  isolation: isolate;
 }
 
+/* ---------------- BACKGROUND ---------------- */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-image: var(--bg-image);
+  background-size: cover;
+  background-position: var(--bg-position);
+  background-repeat: no-repeat;
+}
+
+/* ---------------- CONTENT ---------------- */
+.app-content {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.debug-badge {
+  position: fixed;
+  top: calc(env(safe-area-inset-top) + 8px);
+  right: 8px;
+  z-index: 3;
+  display: none;
+  padding: 4px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 39, 28, 0.35);
+  background: rgba(255, 255, 255, 0.8);
+  color: rgb(15, 39, 28);
+  font-family: monospace;
+  font-size: 12px;
+  line-height: 1;
+}
+
+html.debug-mode .debug-badge {
+  display: inline-block;
+}
+
+/* In standalone mode, expand background into safe areas and keep content readable. */
 @media (display-mode: standalone) {
-  body {
+  .app-bg {
+    top: calc(-1 * env(safe-area-inset-top));
+    bottom: calc(-1 * env(safe-area-inset-bottom));
+  }
+
+  .app-content {
     padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
+/* ---------------- HEADINGS ---------------- */
 h1 {
   text-align: center;
   margin-top: 0;
@@ -55,6 +125,7 @@ h2 {
   font-weight: normal;
 }
 
+/* ---------------- TABLE ---------------- */
 table {
   border-collapse: collapse;
   margin: auto;
@@ -98,12 +169,10 @@ thead th {
   background: rgba(205, 228, 198, 0.45);
 }
 
+/* ---------------- MOBILE STYLES ---------------- */
 @media (max-width: 680px) {
-  body {
-    padding-top: 5px;
-    padding-right: 5px;
-    padding-bottom: 5px;
-    padding-left: 5px;
+  .app-content {
+    padding: 5px;
   }
 
   h1 {
@@ -151,8 +220,10 @@ thead th {
   }
 }
 
+/* Mobile standalone safe-area tweaks */
 @media (display-mode: standalone) and (max-width: 680px) {
-  body {
+  .app-content {
     padding-top: calc(env(safe-area-inset-top) + 5px);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 5px);
   }
 }
